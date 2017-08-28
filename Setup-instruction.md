@@ -21,7 +21,7 @@ $ echo css/ >> ../../.git/modules/common/info/sparse-checkout
 $ echo tools/ >> ../../.git/modules/common/info/sparse-checkout
 $ git read-tree -mu HEAD
 ```
-をクローンしたフォルダで実行してください（Unix系マシンを想定しています、Windowsでは同様の処理を手動で行ってください）。  
+をクローンしたフォルダで実行してください（Unix系マシンを想定しています、Windowsではechoは同様の処理を手動で行ってください）。  
 これで、必要なファイルのみがSubmoduleに残ります。
 
 ## 必要npmモジュールのインストール
