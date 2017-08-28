@@ -27,3 +27,18 @@ $ git read-tree -mu HEAD
 ## 必要npmモジュールのインストール
 クローンしたフォルダ直下で、`npm install`を実行してください。  
 必要なnpmモジュールがインストールされます。
+
+## サンプルデータのコピー
+データのない状態からの動作はここまでで動作しますが、デフォルトでのサンプルデータがあった方が種々の動作が分かりやすいと思います。  
+[Maplat](https://github.com/code4nara/Maplat/)リポジトリの、[gh-pagesブランチ](https://github.com/code4nara/Maplat/tree/gh-pages)に、いくつかのデータがあるので、そちらからデータを持ってきます。  
+1. まず、Maplatリポジトリをcloneし、gh-pagesブランチに移動します。
+2. 各OSのDocumentsフォルダ下に、"MaplatEditor"フォルダを作成します。
+3. gh-pagesブランチ下のtilesフォルダを、ドキュメント/MaplatEditorフォルダ下にコピーします。
+4. gh-pagesブランチ下のmapsフォルダを、ドキュメント/MaplatEditorフォルダ下にコピーします。
+これでサンプルデータが用意されました。
+
+NOTE: gh-pagesで公開している地図はオープンデータだけではなく、特別な許諾を得て公開しているものもあります。テスト用途以外の独自コンテンツ作成などにデータを利用することはお止めください。
+
+## MaplatEditorの実行
+MaplatEditorをクローンしたフォルダ直下で、`electron .`を実行してください。
+MaplatEditorが起動します。 
