@@ -5,6 +5,11 @@ MaplatEditorは[Electron](https://electron.atom.io/)アプリケーションで�
 前提となる[Node](https://nodejs.org/)、[Electron](https://electron.atom.io/)などをセットアップします。  
 [こちらのページ](http://qiita.com/tashxii/items/0d0de88249bde75ac802)などが参考になります。
 
+## ImageMagickのインストール
+地図のタイル画像生成の前提になる[ImageMagick](https://www.imagemagick.org/script/index.php)をインストールします。  
+インストール方法は各OSにより異なりますが、コマンドラインで`convert`コマンドが動作する形でのインストールを行ってください。
+（確認している限り、Windowsのインストーラでは`convert`コマンドはレガシーインタフェースになっているため、インストール途中で追加インストールすることをチェックする必要があります。）
+
 ## リポジトリのクローン
 本リポジトリの[git URL](https://github.com/code4nara/MaplatEditor.git)から、masterブランチをcloneします。
 
