@@ -1,5 +1,5 @@
 MaplatEditorを起動すると、下記のような画面が表示されます（正確には、初回起動時は登録データが空ですので、赤丸内の「新規作成」ボタンのみが表示されます）。  
 地図データを作成するときは、この赤丸内の「新規作成」ボタンをクリックします。
 
-![新規作成](wiki/images/howtouse1createnew.png)
+![新規作成](images/howtouse1createnew.png)
 
