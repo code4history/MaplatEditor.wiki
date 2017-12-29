@@ -1,6 +1,9 @@
 MaplatEditorは[Electron](https://electron.atom.io/)アプリケーションですので、WindowsのEXEやMacのappファイルにできますが、現在のところ開発中途レベルのクオリティのため~~公式のバイナリファイルは配布しておりません。~~  
 ~~そのため、利用者はご自身でElectron環境を準備いただく必要があります。~~
-パッケージ版配布始めました。詳細は[Wikiのトップページ](https://github.com/code4nara/MaplatEditor/wiki)をご覧ください。
+パッケージ版配布始めました。
+ダウンロードURLは[Wikiのトップページ](https://github.com/code4nara/MaplatEditor/wiki)をご覧ください。
+単にエディタを利用されるだけの方は以下のセットアップは必要なくなり、パッケージ版をダウンロードして解凍し、内部の実行ファイル(Windowsはexe、Macはapp)を実行するだけでよくなりました。
+以下のセットアップは開発に参加されたい方が開発環境作成する際にのみ必要になります。
 
 ## Node,Electronのインストール
 前提となる[Node](https://nodejs.org/)、[Electron](https://electron.atom.io/)などをセットアップします。  
