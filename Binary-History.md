@@ -1,3 +1,7 @@
+## 0.1.1 (June 15, 2018)
+* Update Maplat Engine 0.1.6
+* Enable to use png image as Illustrated Map Tiles
+
 ## 0.1.0 (May 7, 2018)
 * Security Update (npmモジュールに起因する)
 * Maplatライブラリを0.1.1にアップデート
