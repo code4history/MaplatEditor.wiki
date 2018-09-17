@@ -1,3 +1,5 @@
+Please see [Releases](https://github.com/code4nara/MaplatEditor/releases) page to see the history after 0.2.0
+
 ## 0.1.1 (June 15, 2018)
 * Update Maplat Engine 0.1.6
 * Enable to use png image as Illustrated Map Tiles
