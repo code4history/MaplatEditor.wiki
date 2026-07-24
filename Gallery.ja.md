@@ -12,13 +12,11 @@ MaplatEditor のスクリーンショットと導入事例。
 
 ## スクリーンショット
 
-### MapList（地図一覧）
-
-![MapList](https://raw.githubusercontent.com/code4history/MaplatEditor/master/maplist.png)
-
-### MapEdit（地図編集）
-
-![MapEdit](https://raw.githubusercontent.com/code4history/MaplatEditor/master/mapedit.png)
+> MapList・MapEdit 画面のスクリーンショットは準備中です（旧 `maplist.png` /
+> `mapedit.png` は過去にリポジトリへコミットされていましたが、現行の `master`
+> ブランチには存在しません）。旧チュートリアル（0.1.x 時代）のスクリーン
+> ショットは本 Wiki リポジトリの `images/` 配下に保存されており、
+> [Tutorials](Tutorials.ja) で表示しています。
 
 ### チュートリアルスクリーンショット（旧 0.1.x 時代）
 

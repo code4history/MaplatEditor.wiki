@@ -12,13 +12,11 @@ Screenshots and case studies of MaplatEditor.
 
 ## Screenshots
 
-### MapList (map list)
-
-![MapList](https://raw.githubusercontent.com/code4history/MaplatEditor/master/maplist.png)
-
-### MapEdit (map editing)
-
-![MapEdit](https://raw.githubusercontent.com/code4history/MaplatEditor/master/mapedit.png)
+> Screenshots of the MapList and MapEdit screens are pending (the legacy
+> `maplist.png` / `mapedit.png` images were previously committed to the
+> repository but are not present on the current `master` branch). The legacy
+> tutorial screenshots (0.1.x era) are preserved under `images/` in this Wiki
+> repository and are shown in [Tutorials](Tutorials).
 
 ### Tutorial screenshots (legacy 0.1.x era)
 
