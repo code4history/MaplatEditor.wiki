@@ -1,0 +1,71 @@
+# Gallery
+
+Screenshots and case studies of MaplatEditor.
+
+## Table of Contents
+
+- [Screenshots](#screenshots)
+- [Maps authored with MaplatEditor](#maps-authored-with-maplateditor)
+- [See Also](#see-also)
+
+---
+
+## Screenshots
+
+### MapList (map list)
+
+![MapList](https://raw.githubusercontent.com/code4history/MaplatEditor/master/maplist.png)
+
+### MapEdit (map editing)
+
+![MapEdit](https://raw.githubusercontent.com/code4history/MaplatEditor/master/mapedit.png)
+
+### Tutorial screenshots (legacy 0.1.x era)
+
+The legacy Wiki tutorial included screenshots of the basic usage flow. These
+are preserved under `images/` in this Wiki repository.
+
+- `howtouse1createnew.png` — New map creation
+- `howtouse3mandatorymeta.png` — Required metadata input
+- `howtouse4savebutton.png` — Save button
+- `howtouse5uploadbutton.png` — Map image upload button
+- `howtouse6uploadselect.png` — File selection
+- `howtouse7uploadfinish.png` — Upload completion
+- `howtouse8mappingstart.png` — GCP setting tab
+- `howtouse9placesearch.png` — Place name search
+- `howtouse10basemapselect.png` — Base map selection
+- `howtouse11addmarker.png` — Marker placement
+- `howtouse12addedmarkers.png` — Save after adding markers
+- `howtouse13showpairs.png` — Marker pair display / deletion
+
+See [Tutorials](Tutorials) for the annotated walkthrough.
+
+## Maps authored with MaplatEditor
+
+The public [Maplat](https://github.com/code4history/Maplat) demo applications
+were authored with MaplatEditor. They are listed in the
+[Maplat Wiki Gallery](https://github.com/code4history/Maplat/wiki/Gallery).
+
+| Demo | Location |
+|---|---|
+| Nara | [s.maplat.jp/r/naramap/](https://s.maplat.jp/r/naramap/) |
+| Aizuwakamatsu | [s.maplat.jp/r/aizumap/](https://s.maplat.jp/r/aizumap/) |
+| Iwaki | [s.maplat.jp/r/iwakimap/](https://s.maplat.jp/r/iwakimap/) |
+| Tatebayashi | [s.maplat.jp/r/tatebayashimap/](https://s.maplat.jp/r/tatebayashimap/) |
+| Tokyo Chuo-ku | [s.maplat.jp/r/chuokumap/](https://s.maplat.jp/r/chuokumap/) |
+| Ueda | [s.maplat.jp/r/uedamap/](https://s.maplat.jp/r/uedamap/) |
+| Morioka | [s.maplat.jp/r/moriokamap/](https://s.maplat.jp/r/moriokamap/) |
+| Sabae | [s.maplat.jp/r/sabaemap/](https://s.maplat.jp/r/sabaemap/) |
+| Nobeoka | [s.maplat.jp/r/nobeokamap/](https://s.maplat.jp/r/nobeokamap/) |
+
+---
+
+**[日本語版はこちら / Read this page in Japanese](Gallery.ja)**
+
+## See Also
+
+- [Home](Home)
+- [Tutorials](Tutorials) — how to author a map
+- [Concepts](Concepts) — data formats and ecosystem
+- [README](../blob/master/README.md)
+- [Maplat Wiki Gallery](https://github.com/code4history/Maplat/wiki/Gallery)

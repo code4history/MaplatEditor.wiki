@@ -1,23 +1,51 @@
-# MaplatEditor
-![Maplat Logo](https://code4history.github.io/Maplat/page_imgs/maplat.png)
+# MaplatEditor Wiki
 
-[Maplat](https://github.com/code4history/Maplat/wiki) is the cool Historical Map/Illustrated Map Viewer.  
-MaplatEditor is support project of Maplat, providing the data editor of Maplat.  
-***NOTE:*** This project is quite new, so now support Japanese GUI only.
+Welcome to the MaplatEditor Wiki. This is the long-form reading area for the
+MaplatEditor desktop application — tutorials, concept articles, FAQ, and
+gallery live here.
 
-[Maplat](https://github.com/code4history/Maplat/wiki) は古地図/絵地図を歪める事なくGPSや正確な地図と連携させられるオープンソースプラットフォームです。  
-MaplatEditorはMaplatのサポートプロジェクトで、データエディタを提供します。
+MaplatEditor is the desktop data-authoring tool for the
+[Maplat](https://github.com/code4history/Maplat) historical map viewer. It
+provides a GUI for registering maps, setting ground control points, generating
+tiles, and assembling the app data consumed by the Maplat viewer libraries
+(`@maplat/ui` / `@maplat/core`).
 
-# パッケージ版 ([最新バージョン0.6.3](https://github.com/code4history/MaplatEditor/releases/tag/v0.6.3))
-* Windows用 (64ビット): https://github.com/code4history/MaplatEditor/releases/download/v0.6.3/MaplatEditor.Setup.0.6.3.exe
-* Mac用 (X64): https://github.com/code4history/MaplatEditor/releases/download/v0.6.3/MaplatEditor-0.6.3.dmg
-* Mac用 (Apple Silicon): https://github.com/code4history/MaplatEditor/releases/download/v0.6.3/MaplatEditor-0.6.3-arm64.dmg
+For the latest download links, version info, badges, and license, please see
+the [README](../blob/master/README.md) first. This Wiki holds the
+**release-independent** material that grows between releases (ADR-0012).
 
-# GUI 
-## MapList (地図一覧)
+## Wiki Index
 
-![MapList](https://raw.githubusercontent.com/code4history/MaplatEditor/master/maplist.png)
+- **[Home](Home)** — this page
+- **[Tutorials](Tutorials)** — step-by-step guides
+- **[Concepts](Concepts)** — Maplat data formats and the role of MaplatEditor
+- **[FAQ](FAQ)** — frequently asked questions
+- **[Gallery](Gallery)** — screenshots and case studies
 
-## MapEdit (地図編集)
+> MaplatEditor is a UI application, not a library. There is no
+> API-Reference page. For the API of the libraries MaplatEditor produces data
+> for, see the [MaplatCore Wiki](https://github.com/code4history/MaplatCore/wiki)
+> and [MaplatTin Wiki](https://github.com/code4history/MaplatTin/wiki).
 
-![MapEdit](https://raw.githubusercontent.com/code4history/MaplatEditor/master/mapedit.png)
+**[日本語版はこちら / Read this page in Japanese](Home.ja)**
+
+> **Looking for download / version info?** See the [README](../blob/master/README.md).
+
+## Related Repositories
+
+MaplatEditor is part of the Maplat ecosystem by
+[Code for History](https://github.com/code4history).
+
+Sister repositories:
+
+| Repository | Description |
+|---|---|
+| [Maplat](https://github.com/code4history/Maplat) | End-user viewer built on MaplatCore (`@maplat/ui`) |
+| [MaplatCore](https://github.com/code4history/MaplatCore) | Core library of the Maplat viewer (`@maplat/core`) |
+| [MaplatTin](https://github.com/code4history/MaplatTin) | TIN-based bijective coordinate transform library (`@maplat/tin`) |
+| [MaplatTransform](https://github.com/code4history/MaplatTransform) | Preprocessing transform tools (`@maplat/transform`) |
+
+> **Ecosystem Map**: currently not published externally. See the README
+> §Related section for the full picture. Product site:
+> [maplat.jp](https://www.maplat.jp/en/) · Corporate:
+> [Nayuta, Inc.](https://www.nayuta-inc.co.jp/en/)
