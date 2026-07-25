@@ -12,11 +12,23 @@ Screenshots and case studies of MaplatEditor.
 
 ## Screenshots
 
-> Screenshots of the MapList and MapEdit screens are pending (the legacy
-> `maplist.png` / `mapedit.png` images were previously committed to the
-> repository but are not present on the current `master` branch). The legacy
-> tutorial screenshots (0.1.x era) are preserved under `images/` in this Wiki
-> repository and are shown in [Tutorials](Tutorials).
+### Current UI (0.7.0+)
+
+- `current-1-map-list.png` — Manage Maps list, with saved maps and an
+  unsaved draft card
+- `current-2-map-edit-gcp.png` — Map editor's GCP tab, with correspondence
+  points placed on the historical and modern maps
+- `current-4-app-editor-preview.png` — App editor's Preview tab, rendering
+  the app with a selected base map and POI
+
+![Map list, with two saved maps and one unsaved draft card](images/current-1-map-list.png)
+
+![Map editor GCP tab, showing GCP markers on the historical and modern maps](images/current-2-map-edit-gcp.png)
+
+![App editor preview tab, showing the selected base map and a POI marker](images/current-4-app-editor-preview.png)
+
+See [Tutorials](Tutorials) for the annotated walkthrough (which also includes
+a POI editor screenshot).
 
 ### Tutorial screenshots (legacy 0.1.x era)
 

@@ -12,11 +12,22 @@ MaplatEditor のスクリーンショットと導入事例。
 
 ## スクリーンショット
 
-> MapList・MapEdit 画面のスクリーンショットは準備中です（旧 `maplist.png` /
-> `mapedit.png` は過去にリポジトリへコミットされていましたが、現行の `master`
-> ブランチには存在しません）。旧チュートリアル（0.1.x 時代）のスクリーン
-> ショットは本 Wiki リポジトリの `images/` 配下に保存されており、
-> [Tutorials](Tutorials.ja) で表示しています。
+### 現行 UI（0.7.0+）
+
+- `current-1-map-list.png` — 地図管理一覧。保存済み地図と未保存の下書きカード
+- `current-2-map-edit-gcp.png` — 地図エディタの対応点編集タブ。絵地図と
+  現代地図の両方に対応点を配置した状態
+- `current-4-app-editor-preview.png` — アプリエディタのプレビュータブ。
+  選択したベースマップと POI を使ってアプリを描画した状態
+
+![地図一覧。保存済み地図2件と未保存の下書きカード1件](images/current-1-map-list.png)
+
+![地図編集の対応点編集タブ。絵地図と現代地図の両方に GCP マーカーが表示されている](images/current-2-map-edit-gcp.png)
+
+![アプリエディタのプレビュータブ。選択したベースマップと POI マーカーを表示](images/current-4-app-editor-preview.png)
+
+解説付きの手順は [Tutorials](Tutorials.ja) を参照してください（POI エディタの
+スクリーンショットもそちらに掲載しています）。
 
 ### チュートリアルスクリーンショット（旧 0.1.x 時代）
 

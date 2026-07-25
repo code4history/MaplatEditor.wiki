@@ -36,6 +36,16 @@ MaplatEditor produces two main kinds of data:
 - **App data** — placed under `apps/{appID}.json`. Aggregates multiple map
   sources, POI definitions, and app-level settings (home position, default
   zoom, fake GPS for testing, etc.).
+- **POI data** — managed as GeoJSON. A POI source exports as plain GeoJSON,
+  or as a ZIP package when it includes image references (the images travel
+  alongside the feature collection); importing a ZIP resolves those internal
+  image references automatically back onto local assets.
+- **Uploaded originals** — the original image files a user uploads (map
+  images, POI/app assets) are stored under `originals/<uid>.<ext>`, named by
+  a UUID assigned at upload time rather than by the user-facing slug. This
+  keeps the on-disk filename stable even if the resource is later renamed,
+  and existing slug-named files from before this convention are left in
+  place rather than renamed (non-destructive).
 
 For the schema details of these formats, see the
 [Maplat Wiki Concepts page](https://github.com/code4history/Maplat/wiki/Concepts)
