@@ -30,7 +30,7 @@ Step-by-step guides for using MaplatEditor.
 ## Current workflow (0.7.0+)
 
 The current desktop application (0.7.0) has a substantially larger feature set
-than the legacy 0.1.x editor described below: a POI editor, five master-detail
+than the legacy 0.1.x editor described below: a POI editor, five
 resource lists (Map / App / POI / Base Map / Asset) with full-text search
 across all five, plus bounding-box range search for four of them (Map, POI,
 Base Map, and App), auto-saving drafts, and app-level export/import. This
