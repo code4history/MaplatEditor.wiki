@@ -25,6 +25,8 @@ Screenshots and case studies of MaplatEditor.
 
 ![Map editor GCP tab, showing GCP markers on the historical and modern maps](images/current-2-map-edit-gcp.png)
 
+*Modern map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
+
 ![App editor preview tab, showing the selected base map and a POI marker](images/current-4-app-editor-preview.png)
 
 See [Tutorials](Tutorials) for the annotated walkthrough (which also includes

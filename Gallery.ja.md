@@ -24,6 +24,8 @@ MaplatEditor のスクリーンショットと導入事例。
 
 ![地図編集の対応点編集タブ。絵地図と現代地図の両方に GCP マーカーが表示されている](images/current-2-map-edit-gcp.png)
 
+*現代地図タイル: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
+
 ![アプリエディタのプレビュータブ。選択したベースマップと POI マーカーを表示](images/current-4-app-editor-preview.png)
 
 解説付きの手順は [Tutorials](Tutorials.ja) を参照してください（POI エディタの

@@ -30,9 +30,10 @@ MaplatEditor の利用チュートリアル。
 ## 現行手順（0.7.0+）
 
 現行のデスクトップアプリケーション（0.7.0）は、以下の旧 0.1.x 版エディタと比べて
-機能が大きく拡張されています: POI エディタ、全文検索・範囲検索付きの5種類の
-master-detail 資源一覧（地図/アプリ/POI/ベースマップ/アセット）、自動保存される
-下書き、アプリ単位のエクスポート/インポートなど。本節では現行の操作手順を説明し、
+機能が大きく拡張されています: POI エディタ、5種類の master-detail 資源一覧
+（地図/アプリ/POI/ベースマップ/アセット。全文検索は5種類全て、範囲（bbox）検索は
+うち4種類（地図・POI・ベースマップ・アプリ）で利用可能）、自動保存される下書き、
+アプリ単位のエクスポート/インポートなど。本節では現行の操作手順を説明し、
 ステップバイステップのレガシーチュートリアルは歴史的参考としてこの下に残しています。
 
 ### 1. 地図の作成と対応点（GCP）設定
@@ -56,6 +57,8 @@ MaplatEditor は起動すると **地図管理** 画面が開き、保存済み�
 
 ![地図編集の対応点編集タブ。絵地図と現代地図の両方に GCP マーカーが表示され、ヘッダーに Export ボタンも見える](images/current-2-map-edit-gcp.png)
 
+*現代地図タイル: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
+
 ### 2. POI の追加と編集
 
 POI エディタでは、地図上で直接 POI（Point of Interest）の追加・移動・削除ができ、
@@ -66,6 +69,8 @@ POI エディタでは、地図上で直接 POI（Point of Interest）の追加�
 編集は Undo/Redo（Cmd/Ctrl+Z、Shift+Cmd/Ctrl+Z または Y）に対応しています。
 
 ![POI エディタ。地図、コンテンツモードタブ（Standard / HTML / Web Page）、フィーチャー一覧を表示](images/current-3-poi-editor.png)
+
+*背景地図タイル: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
 ### 3. アプリの作成
 

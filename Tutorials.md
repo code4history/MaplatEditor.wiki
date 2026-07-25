@@ -31,8 +31,9 @@ Step-by-step guides for using MaplatEditor.
 
 The current desktop application (0.7.0) has a substantially larger feature set
 than the legacy 0.1.x editor described below: a POI editor, five master-detail
-resource lists (Map / App / POI / Base Map / Asset) with full-text and
-bounding-box search, auto-saving drafts, and app-level export/import. This
+resource lists (Map / App / POI / Base Map / Asset) with full-text search
+across all five, plus bounding-box range search for four of them (Map, POI,
+Base Map, and App), auto-saving drafts, and app-level export/import. This
 section walks through the current workflow; the step-by-step legacy tutorial
 is preserved further down for historical reference.
 
@@ -58,6 +59,8 @@ GCP and splits the line — a workflow inherited from the original editor.
 
 ![Map editor GCP tab, showing GCP markers on the historical and modern maps, with the Export button visible in the header](images/current-2-map-edit-gcp.png)
 
+*Modern map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
+
 ### 2. Adding and editing POIs
 
 The POI editor lets you add, move, and delete points of interest directly on
@@ -69,6 +72,8 @@ underlying GeoJSON for direct editing, and all edits support undo/redo
 (Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z or Y).
 
 ![POI editor, showing the map, the content-mode tabs (Standard / HTML / Web Page), and the feature list](images/current-3-poi-editor.png)
+
+*Background map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
 ### 3. Building an app
 
