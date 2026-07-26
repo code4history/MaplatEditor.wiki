@@ -77,15 +77,19 @@ underlying GeoJSON for direct editing, and all edits support undo/redo
 
 Older map/app data may carry POIs embedded directly inside the map or app
 document (legacy inline `pois` entries). These are preserved as-is: the POI
-data tab shows them as read-only **external data** cards with an item count,
-and they are passed through unchanged on save and export. To edit them, use
-the explicit **Convert to GeoJSON** action on the card list — this creates a
-new POI source draft (with an automatically numbered slug) without changing
-the original data; you can then edit and save the draft from the POI list,
-and delete the original embedded entries (with a confirmation dialog) once
-you have switched the map or app over to the new POI source reference. While
-embedded external data remains in the list, GeoJSON POI sources cannot be
-added alongside it, because the viewer cannot mix the two forms in one list.
+data tab groups them into panes per viewer layer and shows them read-only,
+with an item count and badges distinguishing **Map-embedded POI** and
+**External URL reference** entries, and they are passed through unchanged on
+save and export. To edit them, use the explicit per-layer **Convert to
+GeoJSON** action (one convert button per layer — a single-layer array
+converts as a whole, while in a multi-layer list each FeatureCollection card
+converts on its own) — this creates a new POI source draft (with an
+automatically numbered slug) without changing the original data; you can
+then edit and save the draft from the POI list, and delete the original
+embedded entries (with a confirmation dialog) once you have switched the map
+or app over to the new POI source reference. While embedded data remains in
+the list, GeoJSON POI sources cannot be added alongside it, because the
+viewer cannot mix the two forms in one list.
 
 ### 3. Building an app
 
