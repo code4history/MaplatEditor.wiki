@@ -75,6 +75,18 @@ underlying GeoJSON for direct editing, and all edits support undo/redo
 
 *Background map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
+Older map/app data may carry POIs embedded directly inside the map or app
+document (legacy inline `pois` entries). These are preserved as-is: the POI
+data tab shows them as read-only **external data** cards with an item count,
+and they are passed through unchanged on save and export. To edit them, use
+the explicit **Convert to GeoJSON** action on the card list — this creates a
+new POI source draft (with an automatically numbered slug) without changing
+the original data; you can then edit and save the draft from the POI list,
+and delete the original embedded entries (with a confirmation dialog) once
+you have switched the map or app over to the new POI source reference. While
+embedded external data remains in the list, GeoJSON POI sources cannot be
+added alongside it, because the viewer cannot mix the two forms in one list.
+
 ### 3. Building an app
 
 The app editor combines a base map, one or more registered maps as sources,

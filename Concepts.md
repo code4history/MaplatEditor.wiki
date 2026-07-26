@@ -39,7 +39,12 @@ MaplatEditor produces two main kinds of data:
 - **POI data** — managed as GeoJSON. A POI source exports as plain GeoJSON,
   or as a ZIP package when it includes image references (the images travel
   alongside the feature collection); importing a ZIP resolves those internal
-  image references automatically back onto local assets.
+  image references automatically back onto local assets. Legacy map/app data
+  may instead embed POIs directly in the map or app document (inline `pois`
+  entries); MaplatEditor preserves those untouched and offers an explicit,
+  non-destructive "Convert to GeoJSON" action that copies them into a new
+  editable POI source draft, so the map or app can be migrated to a POI
+  source reference at the user's own pace.
 - **Uploaded originals** — the original image files a user uploads (map
   images, POI/app assets) are stored under `originals/<uid>.<ext>`, named by
   a UUID assigned at upload time rather than by the user-facing slug. This
