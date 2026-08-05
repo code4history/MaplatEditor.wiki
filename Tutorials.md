@@ -15,6 +15,7 @@ Step-by-step guides for using MaplatEditor.
   - [2. Adding and editing POIs](#2-adding-and-editing-pois)
   - [3. Building an app](#3-building-an-app)
   - [4. Drafts and saving](#4-drafts-and-saving)
+  - [4.5 Editing a base map](#45-editing-a-base-map)
   - [5. Exporting and importing](#5-exporting-and-importing)
 - [Legacy Tutorial (0.1.x era, archived)](#legacy-tutorial-01x-era-archived)
   - [1. Create a new map](#1-create-a-new-map)
@@ -60,6 +61,16 @@ GCP and splits the line — a workflow inherited from the original editor.
 ![Map editor GCP tab, showing GCP markers on the historical and modern maps, with the Export button visible in the header](images/current-2-map-edit-gcp.png)
 
 *Modern map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
+
+Map metadata is edited in the **Metadata** tab of the map editor. Besides the
+**ID**, **Title**, and **Image copyright**, you can choose an
+**Image/Style license** (`license`) and a **Data license** (`dataLicense`),
+each with a free-form **License note** (`licenseNote`) / **Data license note**
+(`dataLicenseNote`) field. License choices include **All rights reserved**, the
+**CC** family, **Public domain**, plus **ODbL** and **Custom**. Choosing
+**Custom** lets you write the attribution freely in the note field (e.g. an
+approval number or a source URL). The note fields can be written per language
+via the language chips.
 
 ### 2. Adding and editing POIs
 
@@ -110,6 +121,24 @@ written to disk, and instead shows up as a draft card in the resource list
 (visible in the [map list screenshot](#1-creating-a-map-and-setting-ground-control-points)
 above) that you can resume or discard. Deleting a map moves it to a trash
 location instead of deleting it immediately.
+
+### 4.5 Editing a base map
+
+A base map (the definition of the tile imagery used as the backdrop of a map)
+is created and edited from the **Manage Base Maps** list. The edit form
+includes **Title**, **ID (slug)**, and **Tile URL**, plus attribution and
+license fields:
+
+- **Attribution** (`attr`)
+- **Image/Style license** (`license`) and **License note** (`licenseNote`)
+- **Data attribution** (`dataAttr`)
+- **Data license** (`dataLicense`) and **Data license note** (`dataLicenseNote`)
+
+The license choices are the same as for maps (**All rights reserved**, the
+**CC** family, **Public domain**, **ODbL**, and **Custom**). A base map can
+leave its license **unset** (empty). Choosing **Custom** lets you write the
+attribution freely in the note field. Built-in base maps are read-only and
+cannot be edited.
 
 ### 5. Exporting and importing
 
