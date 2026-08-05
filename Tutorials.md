@@ -63,9 +63,9 @@ GCP and splits the line — a workflow inherited from the original editor.
 *Modern map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
 Map metadata is edited in the **Metadata** tab of the map editor. Besides the
-**ID**, **Title**, and **Image copyright**, you can choose an
-**Image/Style license** (`license`) and a **Data license** (`dataLicense`),
-each with a free-form **License note** (`licenseNote`) / **Data license note**
+**ID**, **Title**, and **Map image attribution**, you can choose a
+**Map image license** (`license`) and a **Data license** (`dataLicense`),
+each with a free-form **Map image license note** (`licenseNote`) / **Data license note**
 (`dataLicenseNote`) field. License choices include **All rights reserved**, the
 **CC** family, **Public domain**, plus **ODbL** and **Custom**. Choosing
 **Custom** lets you write the attribution freely in the note field (e.g. an
@@ -129,8 +129,8 @@ is created and edited from the **Manage Base Maps** list. The edit form
 includes **Title**, **ID (slug)**, and **Tile URL**, plus attribution and
 license fields:
 
-- **Attribution** (`attr`)
-- **Image/Style license** (`license`) and **License note** (`licenseNote`)
+- **Map image attribution** (`attr`, required)
+- **Map image license** (`license`) and **Map image license note** (`licenseNote`)
 - **Data attribution** (`dataAttr`)
 - **Data license** (`dataLicense`) and **Data license note** (`dataLicenseNote`)
 
