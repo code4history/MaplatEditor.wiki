@@ -28,16 +28,22 @@ The latest release is linked from the
 
 ## What operating systems are supported?
 
-MaplatEditor provides installers for:
+MaplatEditor publishes installers for all three desktop platforms:
 
-- Windows (x64)
-- macOS (Apple Silicon / arm64)
-- macOS (Intel / x64)
+- **Windows** — x64 and arm64, plus an architecture-independent combined
+  installer that runs on either
+- **macOS** — Apple Silicon (arm64) and Intel (x64), as disk images
+- **Linux** — x86_64 and arm64, as AppImages
 
-Linux builds are available via `pnpm dist:linux` for developers, but are not
-distributed as official releases on GitHub. See the
-[build scripts](../blob/master/package.json) for the full list of build
-targets.
+All of these, Linux included, are attached to the GitHub release. An earlier
+version of this page said Linux builds were developer-only and not
+distributed as official releases; that was wrong. The release workflow
+uploads the whole build output, so the Linux AppImages sit alongside the
+Windows and macOS installers.
+
+For the current download links, see the Download section of the
+[README](../blob/master/README.md). This page deliberately omits version
+numbers and file names, which change with every release.
 
 ## Is MaplatEditor on npm?
 

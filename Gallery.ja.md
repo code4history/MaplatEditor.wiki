@@ -37,6 +37,7 @@ MaplatEditor のスクリーンショットと導入事例。
 本 Wiki リポジトリの `images/` 配下に保存しています。
 
 - `howtouse1createnew.png` — 新規作成
+- `howtouse2createnewmeta.png` — 新規作成直後のメタデータフォーム
 - `howtouse3mandatorymeta.png` — 必須メタデータ入力
 - `howtouse4savebutton.png` — 保存ボタン
 - `howtouse5uploadbutton.png` — 地図アップロードボタン

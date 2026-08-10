@@ -38,6 +38,8 @@ The legacy Wiki tutorial included screenshots of the basic usage flow. These
 are preserved under `images/` in this Wiki repository.
 
 - `howtouse1createnew.png` — New map creation
+- `howtouse2createnewmeta.png` — Metadata form as it appears right after
+  creating a new map
 - `howtouse3mandatorymeta.png` — Required metadata input
 - `howtouse4savebutton.png` — Save button
 - `howtouse5uploadbutton.png` — Map image upload button

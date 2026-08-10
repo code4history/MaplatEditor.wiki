@@ -27,15 +27,22 @@ MaplatEditor に関するよくある質問。
 
 ## 対応OSは何ですか?
 
-MaplatEditor は以下のインストーラーを提供しています:
+MaplatEditor は 3 つのデスクトップ環境すべてにインストーラーを提供しています:
 
-- Windows (x64)
-- macOS (Apple Silicon / arm64)
-- macOS (Intel / x64)
+- **Windows** — x64 と arm64 に加えて、どちらでも動作するアーキテクチャ
+  非依存の統合インストーラー
+- **macOS** — Apple Silicon（arm64）と Intel（x64）。ディスクイメージ形式
+- **Linux** — x86_64 と arm64。AppImage 形式
 
-Linux ビルドは開発者向けに `pnpm dist:linux` でビルド可能ですが、GitHub の
-公式リリースとしては配布していません。ビルドターゲットの完全な一覧は
-[ビルドスクリプト](../blob/master/package.json) を参照してください。
+これらは Linux を含めてすべて GitHub のリリースに添付されています。本ページには
+以前「Linux ビルドは開発者向けであり公式リリースとしては配布していない」と
+書かれていましたが、これは誤りです。リリースのワークフローはビルド成果物を
+丸ごとアップロードするため、Linux の AppImage も Windows / macOS の
+インストーラーと同じ場所に並びます。
+
+最新のダウンロードリンクは [README](../blob/master/README.ja.md) の
+ダウンロード節を参照してください。本ページでは、リリースごとに変わる版数や
+ファイル名はあえて書いていません。
 
 ## MaplatEditor は npm にありますか?
 

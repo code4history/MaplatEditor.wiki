@@ -33,7 +33,7 @@ Step-by-step guides for using MaplatEditor.
 The current desktop application (0.7.0) has a substantially larger feature set
 than the legacy 0.1.x editor described below: a POI editor, five
 resource lists (Map / App / POI / Base Map / Asset) with full-text search
-across all five, plus bounding-box range search for four of them (Map, POI,
+across all five, plus filter area search for four of them (Map, POI,
 Base Map, and App), auto-saving drafts, and app-level export/import. This
 section walks through the current workflow; the step-by-step legacy tutorial
 is preserved further down for historical reference.
@@ -62,8 +62,10 @@ GCP and splits the line — a workflow inherited from the original editor.
 
 *Modern map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
-Map metadata is edited in the **Metadata** tab of the map editor. Besides the
-**ID**, **Title**, and **Map image attribution**, you can choose a
+Map metadata is edited in the **Metadata** tab of the map editor. Three
+fields are required: the **ID**, the **Title**, and the
+**Map image attribution**. The **Display label** is optional. Besides these
+you can choose a
 **Map image license** (`license`) and a **Data license** (`dataLicense`),
 each with a free-form **Map image license note** (`licenseNote`) / **Data license note**
 (`dataLicenseNote`) field. License choices include **All rights reserved**, the
@@ -105,7 +107,7 @@ viewer cannot mix the two forms in one list.
 ### 3. Building an app
 
 The app editor combines a base map, one or more registered maps as sources,
-and a POI source, then lets you draw a coverage area and set PWA/OGP metadata
+and a POI source, then lets you draw the app target area and set PWA/OGP metadata
 (icons, splash image, keywords, canonical URL). The **Preview** tab renders
 the app exactly as an end user would see it, using the sources and POIs
 selected on the other tabs.
@@ -126,8 +128,8 @@ location instead of deleting it immediately.
 
 A base map (the definition of the tile imagery used as the backdrop of a map)
 is created and edited from the **Manage Base Maps** list. The edit form
-includes **Title**, **ID (slug)**, and **Tile URL**, plus attribution and
-license fields:
+includes **Title**, **ID (slug)**, **Display label**, and **Map Image Tile
+URL**, plus attribution and license fields:
 
 - **Map image attribution** (`attr`, required)
 - **Map image license** (`license`) and **Map image license note** (`licenseNote`)
@@ -186,8 +188,8 @@ Fill in the metadata form. Three fields are required:
 
 - **Map ID** — becomes the filename. Half-width alphanumeric only. Use the
   **Uniqueness check** button to verify no duplicate exists.
-- **Map name** — the human-readable title.
-- **Map image copyright** — the attribution string shown in the viewer.
+- **Title** — the human-readable title.
+- **Map image attribution** — the attribution string shown in the viewer.
 
 ![Mandatory metadata](images/howtouse3mandatorymeta.png)
 
