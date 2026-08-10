@@ -4,13 +4,13 @@ Step-by-step guides for using MaplatEditor.
 
 > **Note (2026-07)**: This page's [Legacy Tutorial](#legacy-tutorial-01x-era-archived)
 > section is based on the legacy Wiki content (0.1.x era, circa 2018) and is kept
-> for historical reference. The [Current workflow](#current-workflow-070) section
-> above it covers the present (0.7.0) UI. For the latest quick start and
+> for historical reference. The [Current workflow](#current-workflow) section
+> above it covers the present UI. For the latest quick start and
 > download links, see the [README](../blob/master/README.md).
 
 ## Table of Contents
 
-- [Current workflow (0.7.0+)](#current-workflow-070)
+- [Current workflow](#current-workflow)
   - [1. Creating a map](#1-creating-a-map)
   - [2. Registering the map image and tiling](#2-registering-the-map-image-and-tiling)
   - [3. Setting ground control points](#3-setting-ground-control-points)
@@ -31,9 +31,9 @@ Step-by-step guides for using MaplatEditor.
 
 ---
 
-## Current workflow (0.7.0+)
+## Current workflow
 
-The current desktop application (0.7.0) has a substantially larger feature set
+The current desktop application has a substantially larger feature set
 than the legacy 0.1.x editor described below: a POI editor, five
 resource lists (Map / App / POI / Base Map / Asset) with full-text search
 across all five, plus filter area search for four of them (Map, POI,
@@ -420,7 +420,7 @@ apply here too.
 > (single map list + GCP-setting tab) and do not reflect the POI editor,
 > master-detail resource lists, drafts, or export/import features added since.
 > The current workflow is described in the
-> [Current workflow](#current-workflow-070) section above; the current
+> [Current workflow](#current-workflow) section above; the current
 > development setup is documented in the
 > [README § Development](../blob/master/README.md#development).
 

@@ -12,7 +12,7 @@ Screenshots and case studies of MaplatEditor.
 
 ## Screenshots
 
-### Current UI (0.7.0+)
+### Current UI
 
 - `current-1-map-list.png` — Manage Maps list, with saved maps and an
   unsaved draft card
