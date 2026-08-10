@@ -17,8 +17,20 @@ MaplatEditor のスクリーンショットと導入事例。
 - `current-1-map-list.png` — 地図管理一覧。保存済み地図と未保存の下書きカード
 - `current-2-map-edit-gcp.png` — 地図エディタの対応点編集タブ。絵地図と
   現代地図の両方に対応点を配置した状態
+- `current-3-poi-editor.png` — POI エディタ。コンテンツモードタブと
+  フィーチャー一覧
 - `current-4-app-editor-preview.png` — アプリエディタのプレビュータブ。
   選択したベースマップと POI を使ってアプリを描画した状態
+- `current-5-basemap-edit.png` — ベースマップ編集画面。サムネイル管理を含む
+- `current-6-app-source-cards.png` — アプリエディタの地図選択タブ。
+  ソースカード
+- `current-7-settings.png` — 設定画面。2つのタブ
+- `current-8-app-menu.png` — リリース版ビルドのアプリケーションメニュー
+- `current-9-about.png` — About ウィンドウ
+- `current-10-map-poi-tab.png` — 地図エディタの POI タブ。参照のバッジと
+  上書き編集ブロック
+- `current-11-merc-tab.png` — 地図エディタのメルカトルタイルタブ
+- `current-12-app-settings.png` — アプリエディタの HTTP設定・アプリ設定
 
 ![地図一覧。保存済み地図2件と未保存の下書きカード1件](images/current-1-map-list.png)
 
@@ -28,8 +40,9 @@ MaplatEditor のスクリーンショットと導入事例。
 
 ![アプリエディタのプレビュータブ。選択したベースマップと POI マーカーを表示](images/current-4-app-editor-preview.png)
 
-解説付きの手順は [Tutorials](Tutorials.ja) を参照してください（POI エディタの
-スクリーンショットもそちらに掲載しています）。
+上に埋め込んでいるのはこのうち一部です。残りは
+[Tutorials.ja](Tutorials.ja) と [Concepts.ja](Concepts.ja) の該当箇所に
+掲載しており、それぞれの画面が何のためのものかは解説付きの手順で説明しています。
 
 ### チュートリアルスクリーンショット（旧 0.1.x 時代）
 

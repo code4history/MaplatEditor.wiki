@@ -18,8 +18,22 @@ Screenshots and case studies of MaplatEditor.
   unsaved draft card
 - `current-2-map-edit-gcp.png` — Map editor's GCP tab, with correspondence
   points placed on the historical and modern maps
+- `current-3-poi-editor.png` — POI editor, with the content-mode tabs and
+  the feature list
 - `current-4-app-editor-preview.png` — App editor's Preview tab, rendering
   the app with a selected base map and POI
+- `current-5-basemap-edit.png` — Base map edit screen, including thumbnail
+  management
+- `current-6-app-source-cards.png` — App editor's map selection tab, with
+  the source cards
+- `current-7-settings.png` — Settings screen, with its two tabs
+- `current-8-app-menu.png` — Application menu of a released build
+- `current-9-about.png` — About window
+- `current-10-map-poi-tab.png` — Map editor's POI tab, with reference badges
+  and the override block
+- `current-11-merc-tab.png` — Map editor's Mercator Tiles tab
+- `current-12-app-settings.png` — App editor's HTTP settings and app
+  settings
 
 ![Map list, with two saved maps and one unsaved draft card](images/current-1-map-list.png)
 
@@ -29,8 +43,9 @@ Screenshots and case studies of MaplatEditor.
 
 ![App editor preview tab, showing the selected base map and a POI marker](images/current-4-app-editor-preview.png)
 
-See [Tutorials](Tutorials) for the annotated walkthrough (which also includes
-a POI editor screenshot).
+Only a few of these are embedded above; the rest appear in context in
+[Tutorials](Tutorials) and [Concepts](Concepts), where the annotated
+walkthrough explains what each screen is for.
 
 ### Tutorial screenshots (legacy 0.1.x era)
 

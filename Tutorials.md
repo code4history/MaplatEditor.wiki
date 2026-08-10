@@ -300,7 +300,11 @@ since they can be produced again from the original.
 ### 7. Editing a base map
 
 A base map (the definition of the tile imagery used as the backdrop of a map)
-is created and edited from the **Manage Base Maps** list. The edit form
+is created and edited from the **Manage Base Maps** list.
+
+![Base map edit screen, including the thumbnail management section](images/current-5-basemap-edit.png)
+
+The edit form
 includes **Title**, **ID (slug)**, **Display label**, and **Map Image Tile
 URL**, plus attribution and license fields:
 
@@ -348,6 +352,8 @@ immediately, and the way to revert is to replace it again.
 The map editor's **Mercator Tiles** tab turns the map you have georeferenced
 into an ordinary web-mercator tile set and registers it as a base map, so it
 can be used as a backdrop like any other base map.
+
+![Map editor's Mercator Tiles tab, with the tile set selection dialog](images/current-11-merc-tab.png)
 
 Press **Generate Mercator Tiles** to run it. The button is disabled while the
 GCP setup is incomplete or the tiles are already up to date with the current

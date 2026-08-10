@@ -201,6 +201,8 @@ The settings screen has **two** tabs:
   They are caps you may impose, not operating values you must supply.
 - **Base map settings** — the two tiers of provider keys described above.
 
+![Settings screen, showing the two tabs and the ? help on the JPEG limits](images/current-7-settings.png)
+
 Explanations of individual fields are not printed under them; each field
 carries a **?** button that shows its explanation on hover or focus. The same
 convention is used in the map, base map, and app editors.
@@ -211,11 +213,15 @@ a **Development** menu. **The Development menu is not present in released
 builds** — it appears only when running from source or from a pre-release
 build, so reload and developer tools are not exposed to end users.
 
+![Application menu of a released build, without the Development menu](images/current-8-app-menu.png)
+
 **About MaplatEditor** opens a small separate window showing the product
 name, the copyright, and the versions of the application and of the runtime
 components it is built on. The version numbers are read from the running
 application rather than written into the page, so they cannot drift out of
 date.
+
+![About window, showing the product name, copyright, and version lines](images/current-9-about.png)
 
 ## Relationship to MaplatTin / MaplatTransform
 
