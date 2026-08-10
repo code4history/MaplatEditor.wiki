@@ -21,8 +21,8 @@ formats it produces, and how it relates to the other Maplat libraries.
 ## What MaplatEditor does
 
 MaplatEditor is the **desktop data-authoring tool** for the Maplat viewer
-ecosystem. It is an Electron + Vite application that runs on Windows and
-macOS. Its job is to take a historical map image plus a set of ground control
+ecosystem. It is an Electron + Vite application that runs on Windows, macOS,
+and Linux. Its job is to take a historical map image plus a set of ground control
 points (GCPs) and produce the data files the
 [Maplat](https://github.com/code4history/Maplat) viewer consumes.
 
@@ -210,8 +210,9 @@ convention is used in the map, base map, and app editors.
 The application menu holds the application entry (with **About MaplatEditor**
 and quit), an edit menu (undo, redo, and the standard clipboard actions), and
 a **Development** menu. **The Development menu is not present in released
-builds** — it appears only when running from source or from a pre-release
-build, so reload and developer tools are not exposed to end users.
+builds** — it appears only when running from source, or in a packaged build
+older than a release candidate, so reload and developer tools are not exposed
+to end users. Release candidates already hide it, just as final releases do.
 
 ![Application menu of a released build, without the Development menu](images/current-8-app-menu.png)
 

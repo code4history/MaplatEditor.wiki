@@ -279,8 +279,10 @@ store, and if there are none the draft is cleared. A draft is only discarded
 when you ask for it — with **Discard draft** in the editor, or by deleting
 the draft card from the list. If you undo your way back to the state you
 started from, the draft removes itself, since there is nothing left to
-restore. Drafts left behind by a crash are cleaned up at the next start,
-before any window opens.
+restore. A crash does not cost you the draft either: it survives and is
+restored at the next start like any other draft. What the startup pass
+clears, before any window opens, is only staging residue — tile directories
+that no longer belong to any draft.
 
 The map image tiles created in
 [Registering the map image and tiling](#2-registering-the-map-image-and-tiling)
