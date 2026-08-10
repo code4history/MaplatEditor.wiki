@@ -11,12 +11,15 @@ Step-by-step guides for using MaplatEditor.
 ## Table of Contents
 
 - [Current workflow (0.7.0+)](#current-workflow-070)
-  - [1. Creating a map and setting ground control points](#1-creating-a-map-and-setting-ground-control-points)
-  - [2. Adding and editing POIs](#2-adding-and-editing-pois)
-  - [3. Building an app](#3-building-an-app)
-  - [4. Drafts and saving](#4-drafts-and-saving)
-  - [4.5 Editing a base map](#45-editing-a-base-map)
-  - [5. Exporting and importing](#5-exporting-and-importing)
+  - [1. Creating a map](#1-creating-a-map)
+  - [2. Registering the map image and tiling](#2-registering-the-map-image-and-tiling)
+  - [3. Setting ground control points](#3-setting-ground-control-points)
+  - [4. Adding and editing POIs](#4-adding-and-editing-pois)
+  - [5. Building an app](#5-building-an-app)
+  - [6. Drafts and saving](#6-drafts-and-saving)
+  - [7. Editing a base map](#7-editing-a-base-map)
+  - [8. Generating a Mercator tile set](#8-generating-a-mercator-tile-set)
+  - [9. Exporting and importing](#9-exporting-and-importing)
 - [Legacy Tutorial (0.1.x era, archived)](#legacy-tutorial-01x-era-archived)
   - [1. Create a new map](#1-create-a-new-map)
   - [2. Upload the map image](#2-upload-the-map-image)
@@ -38,17 +41,78 @@ Base Map, and App), auto-saving drafts, and app-level export/import. This
 section walks through the current workflow; the step-by-step legacy tutorial
 is preserved further down for historical reference.
 
-### 1. Creating a map and setting ground control points
+### 1. Creating a map
 
 MaplatEditor opens on the **Manage Maps** screen, listing every saved map plus
 a **New** button to start one and an **Import** button to bring in a
 previously exported map (`.zip`). A map that is created but not yet saved
 shows up here as an orange **Draft** card instead of being written to disk —
-see [Drafts and saving](#4-drafts-and-saving) below.
+see [Drafts and saving](#6-drafts-and-saving) below.
 
 ![Map list, with two saved maps and one unsaved draft card](images/current-1-map-list.png)
 
-Opening a map (new or existing) shows the **Edit GCP** tab, which places the
+Map metadata is edited in the **Edit Metadata** tab of the map editor. Three
+fields are required: the **ID**, the **Title**, and the
+**Map image attribution**. The **Display label** is optional. Besides these
+you can choose a
+**Map image license** (`license`) and a **Data license** (`dataLicense`),
+each with a free-form **Map image license note** (`licenseNote`) / **Data license note**
+(`dataLicenseNote`) field. License choices include **All rights reserved**, the
+**CC** family, **Public domain**, plus **ODbL** and **Custom**. Choosing
+**Custom** lets you write the attribution freely in the note field (e.g. an
+approval number or a source URL). The note fields can be written per language
+via the language chips.
+
+### 2. Registering the map image and tiling
+
+The historical map image is registered from the same **Edit Metadata** tab,
+with the **Register Map Image** button that sits next to the image width,
+height, and extension fields.
+
+Choosing a file is the whole operation. MaplatEditor splits the image into
+map tiles by itself, in the same step — there is no separate "generate
+tiles" command to run afterwards. Progress is reported in two stages:
+*Splitting map image into tiles*, then *Generating map thumbnail*.
+
+**No external software is required.** Tiling runs inside the application in
+pure JavaScript. In particular, **ImageMagick is not needed**. The legacy
+tutorial further down still asks for it, but that requirement belonged to the
+0.1.x development environment and applies to neither users nor developers
+today.
+
+Very large images are handled with three distinct outcomes. These checks read
+the JPEG header, so **they apply to JPEG input**; other formats skip
+straight to tiling.
+
+- **Above roughly 100 megapixels**, a confirmation dialog warns that the
+  import will take a long time and cannot be canceled once it starts.
+- **If the image exceeds a decode limit you set yourself**, the import stops
+  and names the value on the Settings page to raise. Both JPEG limits are
+  empty — meaning automatic — unless you fill them in, so this outcome only
+  occurs when you have set one.
+- **If the image is too large for the machine itself**, the import stops and
+  asks you to shrink the image before importing it. Raising a setting cannot
+  get past this one.
+
+Nothing is decoded and no existing tiles are touched until these checks pass,
+so declining the confirmation leaves the map exactly as it was.
+
+Running the button again on a map that already has an image asks for
+confirmation before replacing it. The ground control points are kept — only
+the image and its tiles are replaced.
+
+Registering an image is also what unlocks GCP editing: until a map has one,
+the **Edit GCP** tab stays disabled and gives *Register a map image first* as
+the reason.
+
+The tiles produced here live in the draft's own staging area and are
+committed together with the rest of the map when you save, following the same
+"not created until saved" rule described in
+[Drafts and saving](#6-drafts-and-saving).
+
+### 3. Setting ground control points
+
+Opening a map with a registered image shows the **Edit GCP** tab, which places the
 historical map image on the left and an accurate modern map on the right.
 Ground control points (GCPs) are the corresponding-location pairs that let
 Maplat warp the historical image onto real-world coordinates; the numbered
@@ -62,19 +126,7 @@ GCP and splits the line — a workflow inherited from the original editor.
 
 *Modern map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
-Map metadata is edited in the **Metadata** tab of the map editor. Three
-fields are required: the **ID**, the **Title**, and the
-**Map image attribution**. The **Display label** is optional. Besides these
-you can choose a
-**Map image license** (`license`) and a **Data license** (`dataLicense`),
-each with a free-form **Map image license note** (`licenseNote`) / **Data license note**
-(`dataLicenseNote`) field. License choices include **All rights reserved**, the
-**CC** family, **Public domain**, plus **ODbL** and **Custom**. Choosing
-**Custom** lets you write the attribution freely in the note field (e.g. an
-approval number or a source URL). The note fields can be written per language
-via the language chips.
-
-### 2. Adding and editing POIs
+### 4. Adding and editing POIs
 
 The POI editor lets you add, move, and delete points of interest directly on
 a map, and edit multilingual name/description/HTML/address/URL/icon fields for
@@ -104,7 +156,7 @@ or app over to the new POI source reference. While embedded data remains in
 the list, GeoJSON POI sources cannot be added alongside it, because the
 viewer cannot mix the two forms in one list.
 
-### 3. Building an app
+### 5. Building an app
 
 The app editor combines a base map, one or more registered maps as sources,
 and a POI source, then lets you draw the app target area and set PWA/OGP metadata
@@ -114,17 +166,17 @@ selected on the other tabs.
 
 ![App editor preview tab, showing the selected base map and a POI marker](images/current-4-app-editor-preview.png)
 
-### 4. Drafts and saving
+### 6. Drafts and saving
 
 Edits auto-save as local drafts every few seconds and are restored if you
 close and reopen a resource. Map, App, POI, Base Map, and Asset all follow the
 same "not created until saved" flow: an abandoned new-resource draft is never
 written to disk, and instead shows up as a draft card in the resource list
-(visible in the [map list screenshot](#1-creating-a-map-and-setting-ground-control-points)
+(visible in the [map list screenshot](#1-creating-a-map)
 above) that you can resume or discard. Deleting a map moves it to a trash
 location instead of deleting it immediately.
 
-### 4.5 Editing a base map
+### 7. Editing a base map
 
 A base map (the definition of the tile imagery used as the backdrop of a map)
 is created and edited from the **Manage Base Maps** list. The edit form
@@ -142,21 +194,80 @@ leave its license **unset** (empty). Choosing **Custom** lets you write the
 attribution freely in the note field. Built-in base maps are read-only and
 cannot be edited.
 
-### 5. Exporting and importing
+#### Filling the form from a TileJSON document
+
+For a base map of the **tms** kind, the form also offers
+**Load from TileJSON**: paste the URL of a TileJSON document and press
+**Import**. The tile URL template, the zoom range, the attribution, the
+title, and the coverage are all filled in from the document in one step, so
+you do not have to transcribe them by hand.
+
+If the URL turns out to describe a **vector** tileset, the import stops with
+a message saying so and telling you to register the style JSON URL using the
+**MapLibre** kind instead. The other refusals — an unsupported URL scheme, a
+network or HTTP error, a document that is too large, malformed JSON, or one
+with no tile URLs — each report their own reason.
+
+#### Replacing the thumbnails
+
+The **Thumbnail management** section shows the 512px and 52px thumbnails side
+by side, with **Replace 512px…** and **Replace 52px…** buttons and a
+**Also create 52px from 512px** checkbox. **Generate from coverage** builds
+both sizes at once from the drawn coverage.
+
+The replace buttons stay disabled until the editor knows where to write the
+image, and the reason is shown next to them rather than being left to
+guesswork — a map has to be saved first (*Save the map first to replace its
+thumbnail.*), and a base map needs its slug (ID) filled in. Note that
+replacing a thumbnail is **not** covered by Save or Undo: the file is written
+immediately, and the way to revert is to replace it again.
+
+### 8. Generating a Mercator tile set
+
+The map editor's **Mercator Tiles** tab turns the map you have georeferenced
+into an ordinary web-mercator tile set and registers it as a base map, so it
+can be used as a backdrop like any other base map.
+
+Press **Generate Mercator Tiles** to run it. The button is disabled while the
+GCP setup is incomplete or the tiles are already up to date with the current
+GCPs, and it says so in place — the tin solution has to be strict, and the
+tiles have to be older than the current GCP set, for generation to be
+available at all.
+
+What happens next depends on what already exists:
+
+- If this map has no Mercator tile set yet, one is created without further
+  questions. Its ID is the map's own ID with `-merc` appended (numbered if
+  that is taken).
+- If it does, a **Select Mercator Tile Set** dialog lists the existing sets
+  generated from this map. Pick one to update it in place, or choose
+  **Create New** to add another. Creating a new one lets you edit the title,
+  the ID, and the attribution up front; the attribution can also be left for
+  later and filled in from the base map edit screen.
+
+A new set inherits the source map's attribution and license as its starting
+values, and its coverage is taken from the generated tiles. Everything is
+editable afterwards from [Editing a base map](#7-editing-a-base-map).
+
+Generation decodes the source image, so the same size limits described under
+[Registering the map image and tiling](#2-registering-the-map-image-and-tiling)
+apply here too.
+
+### 9. Exporting and importing
 
 - Maps are exported with the **Export** button in the map editor's header
-  (visible in the [GCP tab screenshot](#1-creating-a-map-and-setting-ground-control-points)
+  (visible in the [GCP tab screenshot](#3-setting-ground-control-points)
   above); it is available regardless of which editor tab is active. A new map
   is imported from a previously exported file with the **Import** button on
-  the **Manage Maps** list (visible in the [map list screenshot](#1-creating-a-map-and-setting-ground-control-points)
+  the **Manage Maps** list (visible in the [map list screenshot](#1-creating-a-map)
   above).
 - POI sources export as GeoJSON, or as a ZIP package when they include image
   references, and can be imported back with internal image references
   resolved automatically. Apps export as a single ZIP (`{appID}.zip`),
   optionally including a static, PWA-ready build. Both use the same **Export**
   button pattern in their own editor headers (visible in the
-  [POI editor](#2-adding-and-editing-pois) and
-  [app editor](#3-building-an-app) screenshots above).
+  [POI editor](#4-adding-and-editing-pois) and
+  [app editor](#5-building-an-app) screenshots above).
 - A map with unresolved ground-control-point errors cannot be previewed, but
   exporting the map itself still succeeds; an app that includes such a map,
   or that references a map missing from the database (e.g. deleted), is
@@ -261,6 +372,11 @@ Press **Save** at any point to persist the GCPs and metadata.
 > sparse-checkout flow from 0.1.x. The current development setup uses
 > Vite + pnpm and is documented in the
 > [README § Development](../blob/master/README.md#development).
+>
+> **The ImageMagick requirement below no longer applies to anyone.** Tiling
+> is done inside the application in pure JavaScript today — see
+> [Registering the map image and tiling](#2-registering-the-map-image-and-tiling).
+> Do not install ImageMagick on account of this page.
 
 The legacy setup required:
 
