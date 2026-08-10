@@ -53,8 +53,15 @@ see [Drafts and saving](#6-drafts-and-saving) below.
 
 Map metadata is edited in the **Edit Metadata** tab of the map editor. Three
 fields are required: the **ID**, the **Title**, and the
-**Map image attribution**. The **Display label** is optional. Besides these
-you can choose a
+**Map image attribution**. The **Display label** is optional.
+
+The two names are for different places, which is why both exist. The
+**Title** is the map's proper name — it is what the card in the map list and
+the header of the editor show. The **Display label** is the short name the
+viewer puts in its map switcher, where a long title would not fit; leave it
+empty and the title is used. Both can be written per language.
+
+Besides these you can choose a
 **Map image license** (`license`) and a **Data license** (`dataLicense`),
 each with a free-form **Map image license note** (`licenseNote`) / **Data license note**
 (`dataLicenseNote`) field. License choices include **All rights reserved**, the
@@ -140,12 +147,42 @@ underlying GeoJSON for direct editing, and all edits support undo/redo
 
 *Background map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
+#### The POI tab of a map or app
+
+A map or an app does not hold POIs itself; it lists *references* to them. The
+**Select POIs** tab of the map editor shows that list, badging each entry
+that is not a plain reference to a registered POI source with what it is:
+
+- **Map-embedded POI** — POI data written directly into the map or app
+  document (the legacy inline form).
+- **External URL reference** — a bare URL pointing at a POI file.
+- **External file reference** — the same thing wrapped so that display
+  attributes can be overridden for this map or app.
+
+![Map editor's POI tab, with the reference badges and the override block](images/current-10-map-poi-tab.png)
+
+A bare **External URL reference** shows an **Add overrides** button. Pressing
+it wraps the reference so you can set four display attributes for this map or
+app only:
+
+| Field | What it does |
+|---|---|
+| **Title override** | Replaces the layer's title here |
+| **Icon override** | Replaces the marker icon here |
+| **Selected-state icon override** | Replaces the icon of a selected marker here |
+| **Hidden by default here** | Starts the layer hidden; the viewer can still turn it on |
+
+**The referenced file is never modified.** The overrides live in the map or
+app document and are applied to a copy when the data is delivered, so the same
+POI file can be shared by several maps that each present it differently.
+Clearing a field removes that override again; leaving all four empty is the
+same as not overriding at all.
+
 Older map/app data may carry POIs embedded directly inside the map or app
 document (legacy inline `pois` entries). These are preserved as-is: the POI
 data tab groups them into panes per viewer layer and shows them read-only,
-with an item count and badges distinguishing **Map-embedded POI** and
-**External URL reference** entries, and they are passed through unchanged on
-save and export. To edit them, use the explicit per-layer **Convert to
+with an item count and the badges above, and they are passed through unchanged
+on save and export. To edit them, use the explicit per-layer **Convert to
 GeoJSON** action (one convert button per layer — a single-layer array
 converts as a whole, while in a multi-layer list each FeatureCollection card
 converts on its own) — this creates a new POI source draft (with an
@@ -159,22 +196,106 @@ viewer cannot mix the two forms in one list.
 ### 5. Building an app
 
 The app editor combines a base map, one or more registered maps as sources,
-and a POI source, then lets you draw the app target area and set PWA/OGP metadata
-(icons, splash image, keywords, canonical URL). The **Preview** tab renders
-the app exactly as an end user would see it, using the sources and POIs
-selected on the other tabs.
+and a POI source, then lets you draw the app target area and fill in the
+metadata an exported app needs. Its tabs are **Edit Metadata**, **Select
+Maps**, **Select POIs**, and **Preview**.
+
+#### Metadata, HTTP settings, and app settings
+
+The **Edit Metadata** tab carries the title, the slug, the default language,
+the description and keywords, the **App target area**, and two blocks of
+settings.
+
+**HTTP Settings** is a row of eight toggles — **PWA**, **Overlay UI**,
+**Hide Marker UI**, **Marker List UI**, **Envelope UI**, **Cache**,
+**State URL**, and **Share**. Each carries a **?** button that explains what
+the toggle does. The map, base map, and app forms all use that convention
+now, so field meanings are read in place rather than looked up in this Wiki.
+
+![App editor's HTTP settings and app settings, with the ? help buttons](images/current-12-app-settings.png)
+
+Two of the toggles are linked. **Cache** depends on **PWA**: while PWA is
+off, Cache cannot be set at all, and switching PWA off forces Cache off.
+Switching PWA back on does **not** bring Cache back — it stays off until you
+set it again. The **Manifest Settings** block (icons, splash image, and the
+rest of the Web App Manifest) appears only while PWA is on.
+
+Newly created apps start with **PWA off, Cache off, and Marker List UI on**.
+Existing and imported apps keep the values they already have; opening them
+does not rewrite anything.
+
+#### Selecting maps
+
+The **Select Maps** tab lists the chosen sources as cards. Each card carries
+the source's thumbnail and title, a radio button marking the **Initial map**
+shown when the app opens, and — for `tms` sources — a role selector choosing
+between a base layer and an overlay.
+
+![App editor's map selection tab, showing the source cards for a built-in, a tms, and an overlay source](images/current-6-app-source-cards.png)
+
+Inside each card is a small form. **The only master value an app may override
+is the Display label.** Everything else — the title, attribution, licenses,
+zoom range, thumbnail — comes from the base map or map record itself and is
+edited there; the ten other overrides that used to exist here have been
+removed. The label field shows the master's own value as its placeholder, so
+you can see what you are overriding, and clearing the field drops the
+override and returns to the master value. There is no separate "reset"
+button. The label can be edited in languages other than the app's default
+language.
+
+Built-in base maps get the same form as any other source. There is no tile
+URL field on these cards at all: the URL belongs to the base map record.
+
+Three values on the card belong to the app rather than to the master: the
+**Usage extent** (the area this app actually uses this map for, which is what
+gets passed to the app and determines tile delivery), and, for overlays, the
+mercator X/Y shifts. **Copy from coverage** fills the usage extent from the
+base map's coverage in one press, and **Pick on map** opens a picker that
+shows the map's coverage and the app target area as guides.
+
+#### Preview
+
+The **Preview** tab renders the app exactly as an end user would see it,
+using the sources and POIs selected on the other tabs. The language switch
+for the preview sits in a one-line bar directly under the tabs — it used to
+float as a card on top of the preview itself, where it competed for space
+with the viewer's own controls.
 
 ![App editor preview tab, showing the selected base map and a POI marker](images/current-4-app-editor-preview.png)
 
 ### 6. Drafts and saving
 
-Edits auto-save as local drafts every few seconds and are restored if you
-close and reopen a resource. Map, App, POI, Base Map, and Asset all follow the
-same "not created until saved" flow: an abandoned new-resource draft is never
-written to disk, and instead shows up as a draft card in the resource list
-(visible in the [map list screenshot](#1-creating-a-map)
-above) that you can resume or discard. Deleting a map moves it to a trash
-location instead of deleting it immediately.
+Edits auto-save as local drafts a couple of seconds after you stop typing,
+and are restored if you close and reopen a resource. Map, App, POI, Base Map,
+and Asset all follow the same "not created until saved" flow: an abandoned
+new-resource draft is never written to disk, and instead shows up as a draft
+card in the resource list (visible in the
+[map list screenshot](#1-creating-a-map) above) that you can resume or
+discard.
+
+Switching away from a resource does not throw the edits away. The draft is
+flushed first: if there are unsaved changes they are written to the draft
+store, and if there are none the draft is cleared. A draft is only discarded
+when you ask for it — with **Discard draft** in the editor, or by deleting
+the draft card from the list. If you undo your way back to the state you
+started from, the draft removes itself, since there is nothing left to
+restore. Drafts left behind by a crash are cleaned up at the next start,
+before any window opens.
+
+The map image tiles created in
+[Registering the map image and tiling](#2-registering-the-map-image-and-tiling)
+follow the same rule: they are written to the draft's own staging area and
+moved into place only when the map is saved.
+
+**Thumbnail replacement is the one exception to all of this.** Replacing a
+512px or 52px thumbnail writes the image file immediately — it is covered by
+neither Save nor Undo. To revert, replace the image again. Everything else in
+the editors waits for Save.
+
+Deleting a map moves the original uploaded image to the operating system's
+trash instead of erasing it, so a mistaken deletion can still be recovered
+from there. The derived files (tiles and thumbnails) are removed outright,
+since they can be produced again from the original.
 
 ### 7. Editing a base map
 
@@ -268,6 +389,13 @@ apply here too.
   button pattern in their own editor headers (visible in the
   [POI editor](#4-adding-and-editing-pois) and
   [app editor](#5-building-an-app) screenshots above).
+- If an app uses a Google or Mapbox base map and no publish key is available
+  for it — neither on the app itself nor as the default publish key in the
+  settings — exporting first asks for one in an **Enter Publish API Key**
+  dialog. What you type there is used for that export only and is not stored
+  anywhere. Leaving it blank is allowed: the export goes ahead and the
+  background map that needed the key is left out of it. Cancelling the dialog
+  cancels the export.
 - A map with unresolved ground-control-point errors cannot be previewed, but
   exporting the map itself still succeeds; an app that includes such a map,
   or that references a map missing from the database (e.g. deleted), is
