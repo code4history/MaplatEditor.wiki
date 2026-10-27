@@ -190,6 +190,44 @@ of your data: those sources are excluded from the picker, but they are
 rendered normally in the preview and in the exported app, which load them
 through the providers' own delivery.
 
+### MapLibre GL JS version (5 or 6)
+
+Each app chooses which **MapLibre GL JS line, 5 or 6**, is used to show its MapLibre base maps. Set it in the app management screen, "Edit Metadata" tab, "HTTP Settings" section, under "MapLibre GL JS version".
+
+- **The default is 5 (5.6.2).** New apps and existing apps use 5. Exports of apps on 5 are the same as before this setting existed.
+- **6 (6.16.0)** is used only when you choose it. The Editor never switches an app to 6 by itself.
+
+#### What to consider before choosing 6
+
+| | 5 (default) | 6 |
+|---|---|---|
+| Newer style features (for example `line-layer-opacity`, `fill-layer-opacity`, `resampling`, the `join` / `split` expressions) | Not supported. The whole style is rejected and the base map stays blank. | Supported |
+| Browsers that open the exported app | Unchanged | Need **import map and WebGL 2** support. Older browsers (for example Safari 16.3 or earlier) do not show the map. |
+| Serving the exported app with a CSP | Unchanged | Needs the allowances below |
+
+Switching to 6 shows a confirmation dialog with these points. Switching back to 5 needs no confirmation.
+
+#### Style check
+
+The Editor reads each MapLibre base map's style (style.json) and checks whether it works with version 5. There are three results:
+
+- **Works with MapLibre GL JS 5 and 6**: it is shown on 5 as well.
+- **Needs MapLibre GL JS 6**: it uses something 5 cannot show (an item 5.6.2 does not know, or a usage 5.6.2 does not implement yet). The layer and the item are listed.
+- **Could not check**: the style could not be reached, is not JSON, or uses something even the version 6 Editor does not know.
+
+The result appears under "Style URL" in the base map editor. If an app is on 5 and one of its base maps needs 6, the app management screen and the preview show a warning with a "Switch to version 6" button. Export also asks before it continues (you can still export as is). The check only recommends; only you change the version.
+
+The check looks at how the style is written. It does not confirm that sprites, glyphs or tiles can be fetched, or that the map is drawn correctly. Use the preview for that.
+
+#### Serving an app on 6 with a CSP
+
+Apps on 6 load MapLibre GL JS from jsDelivr as an ES module and start its worker through a `blob:` URL. If you add a Content-Security-Policy, allow at least:
+
+- `script-src https://cdn.jsdelivr.net` (plus `https://api.mapbox.com` when the app also uses a Mapbox base map)
+- `worker-src blob:`
+- the CDN CSS in `style-src` (`https://cdn.jsdelivr.net`, and `https://api.mapbox.com` for Mapbox)
+- the hosts of your styles, tiles, glyphs and sprites in `connect-src` and `img-src`
+
 ## The settings screen and the application menu
 
 The settings screen has **two** tabs:
